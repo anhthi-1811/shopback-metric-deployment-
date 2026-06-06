@@ -3,9 +3,8 @@ venv/
 env/
 __pycache__/
 
-# Ignore raw data and database files
-data/*.csv
+# Ignore database files (Vẫn phải chặn file .duckdb nhé)
 *.duckdb
 
 # Ignore system files
-.DS_Store  
+.DS_Store 
