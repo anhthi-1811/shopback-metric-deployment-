@@ -1,0 +1,11 @@
+# Ignore virtual environment and cache folders
+venv/
+env/
+__pycache__/
+
+# Ignore raw data and database files
+data/*.csv
+*.duckdb
+
+# Ignore system files
+.DS_Store  

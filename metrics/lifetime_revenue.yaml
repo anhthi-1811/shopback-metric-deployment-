@@ -1,0 +1,11 @@
+metric_name: lifetime_revenue
+description: Total revenue generated per customer (including product price and freight value)
+owner: data.analyst@shopback.com
+schedule: "0 8 * * *"
+sql: |
+  SELECT 
+      o.customer_id,
+      SUM(oi.price + oi.freight_value) AS lifetime_revenue
+  FROM orders o
+  JOIN order_items oi ON o.order_id = oi.order_id
+  GROUP BY o.customer_id

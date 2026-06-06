@@ -1,0 +1,19 @@
+metric_name: avg_order_revenue
+description: Average revenue per order for each customer
+owner: data.analyst@shopback.com
+schedule: "0 8 * * *"
+sql: |
+  WITH order_totals AS (
+      SELECT 
+          o.customer_id,
+          o.order_id,    
+          SUM(oi.price + oi.freight_value) AS order_total
+      FROM orders o
+      JOIN order_items oi ON o.order_id = oi.order_id
+      GROUP BY o.customer_id, o.order_id
+  )  
+  SELECT 
+      customer_id,
+      AVG(order_total) AS avg_order_revenue
+  FROM order_totals
+  GROUP BY customer_id 
